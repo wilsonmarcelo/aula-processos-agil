@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Educacional - Processos de Desenvolvimento de Softwares e Metodologias Ágeis</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); overflow: hidden; }
+        
+        /* HEADER */
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; text-align: center; }
+        .header h1 { font-size: 2.5em; margin-bottom: 15px; }
+        .header-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; text-align: left; }
+        .header-info div { background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; }
+        .header-info strong { display: block; margin-bottom: 5px; font-size: 0.9em; opacity: 0.9; }
+        
+        /* NAVIGATION */
+        .nav-tabs { display: flex; background: #f8f9fa; border-bottom: 2px solid #667eea; overflow-x: auto; }
+        .nav-tabs button { flex: 1; padding: 15px 20px; border: none; background: none; cursor: pointer; font-size: 1em; font-weight: 500; color: #333; transition: all 0.3s ease; white-space: nowrap; border-bottom: 3px solid transparent; }
+        .nav-tabs button.active { color: #667eea; border-bottom-color: #667eea; background: white; }
+        
+        /* CONTENT AREA */
+        .content { padding: 40px; min-height: 500px; }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* TYPOGRAPHY */
+        h2 { color: #667eea; margin-bottom: 20px; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        h3 { color: #764ba2; margin-top: 25px; margin-bottom: 15px; }
+        p { line-height: 1.8; color: #555; margin-bottom: 15px; }
+        
+        /* FORM STYLES */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; font-size: 1em; }
+        
+        /* BUTTONS */
+        .btn { padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; font-weight: 500; transition: all 0.3s ease; margin-top: 10px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #764ba2; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+        
+        /* MEDIA STYLES */
+        .media-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .media-item { background: #f8f9fa; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); text-align: center; padding-bottom: 10px; }
+        .media-item img { width: 100%; height: 200px; object-fit: cover; }
+        .media-item h4 { color: #667eea; margin-top: 10px; font-size: 1em; }
+        
+        /* DOWNLOAD STYLES */
+        .download-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #667eea; }
+        
+        /* QUIZ FEEDBACK */
+        .quiz-feedback { margin-top: 10px; padding: 10px; border-radius: 5px; display: none; }
+        .quiz-feedback.correct { background: #d4edda; color: #155724; display: block; }
+        .quiz-feedback.incorrect { background: #f8d7da; color: #721c24; display: block; }
+        
+        /* FOOTER */
+        .footer { background: #f8f9fa; padding: 30px; border-top: 1px solid #dee2e6; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-left { display: flex; align-items: center; gap: 20px; }
+        .footer-left img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+        .footer-center a { color: #667eea; text-decoration: none; font-weight: 500; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        table th { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📚 Plataforma Educacional</h1>
+            <p>Processos de Desenvolvimento de Softwares e Metodologias Ágeis</p>
+            <div class="header-info">
+                <div><strong>ESCOLA(S)</strong><span>EE ECIM "LIBERO DE ALMEIDA SILVARES", EE "TUFI MADI"</span></div>
+                <div><strong>CURSO</strong><span>Tecnologia em Desenvolvimento de Sistemas</span></div>
+                <div><strong>CARGA HORÁRIA</strong><span>3 Aulas de 50 minutos</span></div>
+                <div><strong>SEMANA</strong><span>Semana 3 - 1º Bimestre</span></div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'conteudo')">📘 Conteúdo</button>
+            <button class="tab-btn" onclick="switchTab(event, 'atividades')">📝 Atividades</button>
+            <button class="tab-btn" onclick="switchTab(event, 'quiz')">🧠 Quiz</button>
+            <button class="tab-btn" onclick="switchTab(event, 'ava')">📋 AVA</button>
+            <button class="tab-btn" onclick="switchTab(event, 'dua')">🎨 DUA</button>
+            <button class="tab-btn" onclick="switchTab(event, 'downloads')">📥 Downloads</button>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content">
+            <!-- TAB: CONTEÚDO -->
+            <div id="conteudo" class="tab-content active">
+                <h2>📘 Conteúdo da Aula</h2>
+                <p>O Manifesto Ágil é um documento fundamental que revolucionou a forma como desenvolvemos software. Criado em 2001 por um grupo de especialistas, ele propõe uma abordagem focada em indivíduos, colaboração e entrega de valor contínua.</p>
+                <h3>Os Quatro Valores Fundamentais</h3>
+                <table>
+                    <thead>
+                        <tr><th>Valor</th><th>Descrição</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Indivíduos e Interações</strong></td><td>Mais que processos e ferramentas.</td></tr>
+                        <tr><td><strong>Software Funcionando</strong></td><td>Mais que documentação abrangente.</td></tr>
+                        <tr><td><strong>Colaboração com o Cliente</strong></td><td>Mais que negociação de contratos.</td></tr>
+                        <tr><td><strong>Responder a Mudanças</strong></td><td>Mais que seguir um plano.</td></tr>
+                    </tbody>
+                </table>
+                <p>Estes valores formam a base para todas as metodologias ágeis modernas, como Scrum e Kanban.</p>
+            </div>
+
+            <!-- TAB: ATIVIDADES -->
+            <div id="atividades" class="tab-content">
+                <h2>📝 Atividades</h2>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4>Clínica dos Princípios</h4>
+                    <p><strong>Cenário:</strong> A startup caótica - entregas atrasadas, equipe sobrecarregada e cliente insatisfeito.</p>
+                    <form id="formAtiv">
+                        <div class="form-group"><label>Nome do Aluno:</label><input type="text" id="nomeAtiv"></div>
+                        <div class="form-group"><label>Equipe:</label><input type="text" id="equipeAtiv"></div>
+                        <div class="form-group"><label>Análise dos Princípios Violados:</label><textarea id="analiseAtiv" rows="4" placeholder="Quais princípios do Manifesto Ágil foram violados?"></textarea></div>
+                        <div class="form-group"><label>Ações de Melhoria:</label><textarea id="acoesAtiv" rows="4" placeholder="O que você sugere para resolver o problema?"></textarea></div>
+                        <button type="button" class="btn btn-primary" onclick="gerarPDF('Atividade')">📥 Baixar Atividade em PDF</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB: QUIZ -->
+            <div id="quiz" class="tab-content">
+                <h2>🧠 Quiz de Verificação</h2>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <div class="form-group"><label>Nome do Aluno:</label><input type="text" id="nomeQuiz"></div>
+                    <h4>1. Qual é a medida primária de progresso em projetos ágeis?</h4>
+                    <div style="margin: 10px 0;">
+                        <input type="radio" name="q1" id="q1a" value="a"> <label for="q1a">a) Documentação completa</label><br>
+                        <input type="radio" name="q1" id="q1b" value="b"> <label for="q1b">b) Software funcionando</label><br>
+                        <input type="radio" name="q1" id="q1c" value="c"> <label for="q1c">c) Cumprimento de prazos</label>
+                    </div>
+                    <div id="feedback1" class="quiz-feedback"></div>
+                    <button class="btn btn-primary" onclick="verificarQuiz()">✓ Verificar Resposta</button>
+                    <button class="btn btn-primary" id="btnQuizPDF" style="display:none; margin-left: 10px;" onclick="gerarPDF('Quiz')">📥 Baixar Resultado</button>
+                </div>
+            </div>
+
+            <!-- TAB: AVA -->
+            <div id="ava" class="tab-content">
+                <h2>📋 Registro AVA</h2>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4>Registro de Atividade AVA</h4>
+                    <form id="formAva">
+                        <div class="form-group"><label>Nome:</label><input type="text" id="nomeAva"></div>
+                        <div class="form-group"><label>Resumo do Aprendizado:</label><textarea id="resumoAva" rows="5" placeholder="Descreva o que você aprendeu sobre o Manifesto Ágil hoje."></textarea></div>
+                        <button type="button" class="btn btn-primary" onclick="gerarPDF('AVA')">📥 Gerar PDF para o AVA</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB: DUA -->
+            <div id="dua" class="tab-content">
+                <h2>🎨 DUA (Materiais Complementares)</h2>
+                
+                <h3>🎥 Vídeo da Aula</h3>
+                <div style="max-width: 800px; margin: 20px 0; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <video controls style="width: 100%; display: block;">
+                        <source src="VIDEO-Processos-S3.mp4" type="video/mp4">
+                        Seu navegador não suporta vídeos.
+                    </video>
+                </div>
+                
+                <h3>🎙️ Podcast Educacional</h3>
+                <div style="display: flex; align-items: center; gap: 20px; background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #ddd;">
+                    <img src="FotoPODCAST.jpg" alt="Podcast" style="width: 120px; height: 120px; border-radius: 8px; cursor: pointer; transition: transform 0.3s;" onclick="document.getElementById('audioPlayer').play()" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0; color: #667eea;">Podcast: Manifesto Ágil na Prática</h4>
+                        <p style="font-size: 0.9em; color: #666; margin: 5px 0;">Clique na imagem ou no player abaixo para ouvir.</p>
+                        <audio id="audioPlayer" controls style="width: 100%; margin-top: 10px;">
+                            <source src="PODCAST-Processos-S3.m4a" type="audio/mp4">
+                            Seu navegador não suporta áudio.
+                        </audio>
+                    </div>
+                </div>
+
+                <h3>📊 Materiais Visuais</h3>
+                <div class="media-gallery">
+                    <div class="media-item"><img src="INFOGRAFICO-Processos-S3.png"><h4>Infográfico Completo</h4></div>
+                    <div class="media-item"><img src="Valores Manifesto Agil.jpg"><h4>Os 4 Valores</h4></div>
+                    <div class="media-item"><img src="PrincipiosDoManifestoAgil1.jpg"><h4>Princípios Parte 1</h4></div>
+                    <div class="media-item"><img src="PrincipiosDoManifestoAgil2.jpg"><h4>Princípios Parte 2</h4></div>
+                </div>
+            </div>
+
+            <!-- TAB: DOWNLOADS -->
+            <div id="downloads" class="tab-content">
+                <h2>📥 Downloads de Materiais</h2>
+                <div class="download-item">
+                    <div><strong>SISANO1C3B1S3A1.pdf</strong><p>Aula 1: Introdução ao Manifesto Ágil</p></div>
+                    <button class="btn btn-primary" onclick="window.open('SISANO1C3B1S3A1.pdf')">⬇️ Baixar</button>
+                </div>
+                <div class="download-item">
+                    <div><strong>SISANO1C3B1S3A2.pdf</strong><p>Aula 2: Valores e Aplicações</p></div>
+                    <button class="btn btn-primary" onclick="window.open('SISANO1C3B1S3A2.pdf')">⬇️ Baixar</button>
+                </div>
+                <div class="download-item">
+                    <div><strong>SISANO1C3B1S3A3.pdf</strong><p>Aula 3: Princípios Ágeis</p></div>
+                    <button class="btn btn-primary" onclick="window.open('SISANO1C3B1S3A3.pdf')">⬇️ Baixar</button>
+                </div>
+                <div class="download-item">
+                    <div><strong>SLIDES-Processos-S3.pdf</strong><p>Slides completos da Semana 3</p></div>
+                    <button class="btn btn-primary" onclick="window.open('SLIDES-Processos-S3.pdf')">⬇️ Baixar</button>
+                </div>
+                <div class="download-item">
+                    <div><strong>Plano de Aula Final.pdf</strong><p>Documento pedagógico estruturado</p></div>
+                    <button class="btn btn-primary" onclick="window.open('plano_de_aula.pdf')">⬇️ Baixar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-left">
+                <img src="FotoPODCAST.jpg" alt="Professor">
+                <div><p style="font-weight: bold;">Prof. Marcelo de Andrade</p></div>
+            </div>
+            <div class="footer-center">
+                <p>Desenvolvido para Educação Profissional Paulista</p>
+                <a href="https://linktr.ee/prof.marcelodeandrade" target="_blank">Acesse meus links</a>
+            </div>
+            <div class="footer-right">
+                <p><strong>Objetivo:</strong> Compreender o Manifesto Ágil.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].style.display = "none";
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].className = tablinks[i].className.replace(" active", "");
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        function verificarQuiz() {
+            var q1 = document.querySelector('input[name="q1"]:checked');
+            var f1 = document.getElementById('feedback1');
+            if (q1 && q1.value === 'b') {
+                f1.innerHTML = "✓ Correto! Software funcionando é a medida primária de progresso.";
+                f1.className = "quiz-feedback correct";
+            } else {
+                f1.innerHTML = "✗ Incorreto. O Manifesto Ágil prioriza 'Software funcionando' sobre documentação.";
+                f1.className = "quiz-feedback incorrect";
+            }
+            document.getElementById('btnQuizPDF').style.display = 'inline-block';
+        }
+
+        function gerarPDF(tipo) {
+            var content = "<div style='font-family: Arial; padding: 40px;'>";
+            content += "<h1 style='color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;'>Relatório: " + tipo + "</h1>";
+            
+            if(tipo === 'Atividade') {
+                content += "<p><strong>Nome:</strong> " + (document.getElementById('nomeAtiv').value || 'Não informado') + "</p>";
+                content += "<p><strong>Equipe:</strong> " + (document.getElementById('equipeAtiv').value || 'Não informado') + "</p>";
+                content += "<h3>Análise:</h3><p>" + (document.getElementById('analiseAtiv').value || 'Sem conteúdo') + "</p>";
+                content += "<h3>Ações:</h3><p>" + (document.getElementById('acoesAtiv').value || 'Sem conteúdo') + "</p>";
+            } else if(tipo === 'AVA') {
+                content += "<p><strong>Nome:</strong> " + (document.getElementById('nomeAva').value || 'Não informado') + "</p>";
+                content += "<h3>Resumo:</h3><p>" + (document.getElementById('resumoAva').value || 'Sem conteúdo') + "</p>";
+            } else if(tipo === 'Quiz') {
+                content += "<p><strong>Nome:</strong> " + (document.getElementById('nomeQuiz').value || 'Não informado') + "</p>";
+                content += "<h3>Resultado:</h3><p>Quiz finalizado com sucesso.</p>";
+            }
+            
+            content += "<footer style='margin-top: 50px; border-top: 1px solid #ddd; padding-top: 10px; font-size: 0.8em; color: #666;'>Gerado via Plataforma Educacional - Prof. Marcelo de Andrade</footer>";
+            content += "</div>";
+            
+            var opt = {
+                margin: 0.5,
+                filename: tipo + '_Resultado.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().from(content).set(opt).save();
+        }
+    </script>
+</body>
+</html>
